@@ -2,6 +2,8 @@ package com.example.gather.features.productFeature;
 
 import com.example.gather.model.Product;
 import com.example.gather.repository.ProductRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -23,7 +25,8 @@ public class ProductServiceImpl implements ProductService {
                 .mrp(product.getMrp())
                 .unit(product.getUnit())
                 .displayName(product.getDisplayName())
-                .isAvailable(product.isAvailable())
+                .available(product.isAvailable())
+                .imgUrl(product.getImgUrl())
                 .build();
     }
 
@@ -33,34 +36,29 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public List<ProductDto> findAll() {
-       return productRepository.findAll()
-                .stream()
-                .map(this::mapToDto)
-                .toList();
+    public Page<ProductDto> findAll(Pageable pageable) {
+       return productRepository.findAll(pageable).map(this::mapToDto);
     }
 
     @Override
-    public List<ProductDto> findByName(String productName) {
-        List<Product> products = productRepository.findByProductNameIgnoreCase(productName);
-        return products.stream()
-                .map(this::mapToDto)
-                .toList();
+    public Page<ProductDto> findByProductNameIgnoreCase(String productName, Pageable pageable) {
+         return productRepository.findByProductNameIgnoreCase(productName, pageable).map(this::mapToDto);
     }
 
     @Override
-    public List<ProductDto> findByProductNameIgnoreCase(String name) {
-        return List.of();
+    public void deleteById(int id) {
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Product not found with id: " + id));
+        productRepository.delete(product);
     }
 
     @Override
-    public Void delete(int id) {
-        return null;
-    }
-
-    @Override
-    public Product findById(int id) {
-        return null;
+    public List<ProductDto> findById(int id) {
+        List <ProductDto> productDtoList = new ArrayList<>();
+        Product product = productRepository.findById(id)
+                        .orElseThrow(()-> new RuntimeException("product not found" + id));
+        productDtoList.add(mapToDto(product));
+        return productDtoList;
     }
 
 }

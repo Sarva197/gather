@@ -1,5 +1,6 @@
 package com.example.gather.features.productFeature;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -25,5 +26,8 @@ public class ProductDto {
 
     private String displayName;
 
-    private boolean isAvailable;
+    private String imgUrl;
+
+    @JsonProperty("isAvailable")
+    private boolean available;
 }

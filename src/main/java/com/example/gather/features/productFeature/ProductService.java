@@ -1,21 +1,21 @@
 package com.example.gather.features.productFeature;
 
 import com.example.gather.model.Product;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface ProductService {
 
     Product addProduct(Product product);
 
-    List<ProductDto> findAll();
+    Page<ProductDto> findAll(Pageable pageable);
 
-    List<ProductDto> findByName(String name);
+    Page<ProductDto> findByProductNameIgnoreCase(String productName, Pageable pageable);
 
-    List<ProductDto> findByProductNameIgnoreCase(String productName);
+    void deleteById(int id);
 
-    Void delete(int id);
-
-    Product findById(int id);
-
+    List<ProductDto> findById(int id);
 }
