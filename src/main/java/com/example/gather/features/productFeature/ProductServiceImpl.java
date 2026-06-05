@@ -61,4 +61,12 @@ public class ProductServiceImpl implements ProductService {
         return productDtoList;
     }
 
+    @Override
+    public void updateProduct(ProductDto productDto) {
+        Product product = productRepository.findById(productDto.getProductId())
+                .orElseThrow(() -> new RuntimeException("product not found" + productDto.getProductId()));
+        product.setPrice(productDto.getPrice());
+        productRepository.save(product);
+    }
+
 }

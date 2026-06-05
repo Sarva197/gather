@@ -51,8 +51,18 @@ public class ProductController {
         return ResponseEntity.status(HttpStatus.OK).body(productService.findById(id));
     }
 
-    @PutMapping("/delete/{id}")
+    @DeleteMapping("/delete/{id}")
     public ResponseEntity<List<ProductDto>> deleteById(@PathVariable int id) {
         return null;
+    }
+
+    @PutMapping("/update")
+    public ApiResponse updateProduct(@RequestBody ProductDto productDto) {
+        productService.updateProduct(productDto);
+        return ApiResponse.builder()
+                .statusCode(HttpStatus.OK.value())
+                .message("Product updated successfully")
+                .error(null)
+                .build();
     }
 }
