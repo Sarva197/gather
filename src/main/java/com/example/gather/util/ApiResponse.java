@@ -9,9 +9,15 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class ApiResponse {
+public class ApiResponse<T> {
     private String message;
     private int statusCode;
-    private Object data;
+
+    private T data;
+
+    private Integer index;
+    private Integer totalPages;
+    private Long totalElements;
+
     private String error;
 }
